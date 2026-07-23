@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维多利亚医疗美容 | 官方网站</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 仅保留两款最核心、最干净的中文字体：思源宋体(标题) 和 思源黑体(正文) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 引入 AOS 动画库样式 -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        white: '#FFFFFF', // 纯白主背景
+                        offWhite: '#FAFAFA', // 极浅的灰白，用于区块区分
+                        beige: '#F8F6F0', // 暖米色，带来肤感和温润感
+                        dark: '#1A1A1A', // 深碳色，用于主要文字（替代纯黑）
+                        grayText: '#666666', // 中灰色，用于次要说明文字
+                        gold: '#D4AF37', // 经典香槟金
+                        goldLight: '#F3E5AB', // 浅金色背景
+                        goldDark: '#B89B5E', // 深金色悬停
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans SC"', 'sans-serif'], // 现代干净的无衬线中文
+                        serif: ['"Noto Serif SC"', 'serif'], // 极具呼吸感的高级宋体
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0, 0, 0, 0.05)',
+                        'gold-glow': '0 4px 20px -2px rgba(212, 175, 55, 0.2)',
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #FFFFFF; 
+            color: #1A1A1A; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* 明亮的高级玻璃态导航栏 */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FAFAFA; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+        /* 极简输入框（无边框，仅底部金线） */
+        .input-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #E5E5E5;
+            border-radius: 0;
+            padding: 8px 0;
+            color: #1A1A1A;
+            transition: all 0.3s ease;
+        }
+        .input-minimal:focus {
+            outline: none;
+            border-bottom-color: #D4AF37;
+        }
+
+        /* 金色极细下划线动画，用于导航和链接 */
+        .hover-gold-line {
+            position: relative;
+        }
+        .hover-gold-line::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .hover-gold-line:hover::after, .hover-gold-line.active::after {
+            width: 100%;
+        }
+
+        /* 图片温和放大，不再使用黑白滤镜 */
+        .image-zoom-hover {
+            transition: transform 0.8s ease;
+        }
+        .group:hover .image-zoom-hover {
+            transform: scale(1.03);
+        }
+
+        /* --- 新增高级动画 --- */
+
+        /* 1. 金色流光溢彩效果 (Shimmer Effect) */
+        .shimmer-hover {
+            position: relative;
+            overflow: hidden; /* 确保光影不会溢出卡片 */
+        }
+        /* 创建光影层 */
+        .shimmer-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%; /* 初始位置在卡片左侧外部 */
+            width: 50%;
+            height: 100%;
+            /* 金色透明渐变光影 */
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(212, 175, 55, 0.15) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg); /* 倾斜光影 */
+            transition: all 0.7s ease; /* 动画持续时间 */
+            z-index: 1;
+            pointer-events: none; /* 确保不影响鼠标交互 */
+        }
+        /* 悬停时光影扫过 */
+        .shimmer-hover:hover::before {
+            left: 125%; /* 移动到卡片右侧外部 */
+        }
+
+        /* 2. 箭头位移动画 (Arrow Slide) */
+        .arrow-slide-hover button i {
+            transition: transform 0.3s ease;
+        }
+        .arrow-slide-hover:hover button i {
+            transform: translateX(4px); /* 向右轻微移动 */
+        }
+
+    </style>
+</head>
+<body class="font-sans">
+
+    <div class="bg-beige text-dark text-xs py-2 px-6 flex justify-between items-center z-50 relative border-b border-gold/20">
+        <div class="flex items-center mx-auto md:mx-0">
+            <i class="fas fa-gem mr-2 text-gold"></i>
+            <span>夏日抗衰臻享季已开启，尊享专属定制礼遇</span>
+        </div>
+        <div class="hidden md:block text-grayText">
+            <i class="far fa-clock mr-1 text-gold"></i> 营业时间：09:00 - 20:00 (敬请预约)
+        </div>
+    </div>
+
+    <header id="navbar" class="fixed top-8 w-full z-40 transition-all duration-300 bg-white border-b border-gray-100">
+        <div class="max-w-[80rem] mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <!-- Logo区 -->
+            <div class="flex flex-col items-start cursor-pointer group">
+                <span class="font-serif text-2xl text-dark tracking-widest font-medium">
+                    维多利亚医疗美容
+                </span>
+                <span class="text-[10px] text-grayText tracking-[0.2em] mt-1 uppercase">Victoria Medical</span>
+            </div>
+
+            <!-- 桌面端菜单：纯中文，极简 -->
+            <nav class="hidden lg:flex space-x-12 items-center absolute left-1/2 -translate-x-1/2">
+                <a href="#" class="text-dark hover:text-gold text-sm font-sans tracking-wider transition-colors hover-gold-line active">首页</a>
+                <a href="#services" class="text-dark hover:text-gold text-sm font-sans tracking-wider transition-colors hover-gold-line">核心项目</a>
+                <a href="#doctors" class="text-dark hover:text-gold text-sm font-sans tracking-wider transition-colors hover-gold-line">权威专家</a>
+                <a href="#safety" class="text-dark hover:text-gold text-sm font-sans tracking-wider transition-colors hover-gold-line">医疗保障</a>
+                <a href="#cases" class="text-dark hover:text-gold text-sm font-sans tracking-wider transition-colors hover-gold-line">美学案例</a>
+            </nav>
+
+            <!-- 右侧动作区 -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <button onclick="openModal()" class="bg-dark text-white px-6 py-2.5 text-sm tracking-widest hover:bg-gold transition-colors duration-300 flex items-center">
+                    <i class="fas fa-calendar-alt mr-2 text-xs text-gold group-hover:text-white"></i> 立即预约
+                </button>
+            </div>
+
+            <!-- 移动端汉堡菜单 -->
+            <button class="lg:hidden text-2xl text-dark focus:outline-none" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端下拉菜单 -->
+        <div id="mobileMenu" class="hidden bg-white w-full absolute top-[100%] left-0 shadow-soft border-t border-gray-100 flex-col p-6 space-y-6 z-50">
+             <a href="#" class="block text-dark hover:text-gold font-sans text-base tracking-widest text-center">首页</a>
+             <a href="#services" class="block text-dark hover:text-gold font-sans text-base tracking-widest text-center">核心项目</a>
+             <a href="#doctors" class="block text-dark hover:text-gold font-sans text-base tracking-widest text-center">权威专家</a>
+             <a href="#safety" class="block text-dark hover:text-gold font-sans text-base tracking-widest text-center">医疗保障</a>
+             <button onclick="openModal()" class="w-full bg-gold text-white px-4 py-3 mt-4 tracking-widest text-sm transition-colors">立即预约</button>
+        </div>
+    </header>
+
+    <section class="relative pt-40 pb-32 lg:pt-56 lg:pb-40 w-full flex items-center justify-center bg-beige overflow-hidden min-h-[85vh]">
+        <!-- 优雅明亮的背景图，无黑灰滤镜 -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=1920&q=80" alt="明亮舒适的诊所环境" class="w-full h-full object-cover object-center opacity-40" />
+            <!-- 使用均匀的亮色遮罩加微毛玻璃效果，让居中文字清晰绝伦 -->
+            <div class="absolute inset-0 bg-beige/80 backdrop-blur-[2px]"></div>
+        </div>
+
+        <div class="max-w-[80rem] w-full mx-auto px-6 relative z-10 flex flex-col items-center justify-center text-center">
+            <div class="animate-fade-in-up flex flex-col items-center">
+                <!-- 居中对称的眉题设计 -->
+                <div class="flex items-center justify-center space-x-4 mb-8">
+                    <span class="h-[1px] w-8 md:w-12 bg-gold"></span>
+                    <span class="text-gold text-sm tracking-widest font-serif">致敬岁月 雕琢至美</span>
+                    <span class="h-[1px] w-8 md:w-12 bg-gold"></span>
+                </div>
+                
+                <!-- 主标题：PC端单行，移动端自然换行 -->
+                <h1 class="font-serif text-5xl md:text-7xl text-dark font-medium leading-tight mb-8 tracking-[0.1em]">
+                    唤醒您的<br class="md:hidden"/>原生光芒
+                </h1>
+                
+                <!-- 副标题居中限制最大宽度 -->
+                <p class="text-grayText text-base md:text-lg mb-12 max-w-2xl mx-auto font-sans leading-relaxed tracking-wider">
+                    以全球前沿的医疗科技与殿堂级美学造诣，为您量身定制专属的逆龄奢享方案。拒绝千篇一律，成就独特之美。
+                </p>
+                
+                <!-- 单一居中操作按钮 (胶囊形状，突出探索感) -->
+                <a href="#services" class="inline-flex items-center justify-center bg-dark text-white px-10 py-4 text-sm tracking-widest hover:bg-gold transition-all duration-500 shadow-soft rounded-full hover:shadow-gold-glow group">
+                    立即探索
+                    <i class="fas fa-arrow-right ml-3 text-xs opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-[80rem] mx-auto px-6">
+            
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl text-dark font-medium mb-4 tracking-wider">核心高定项目</h2>
+                <div class="w-12 h-[2px] bg-gold mx-auto mb-6"></div>
+                <p class="text-grayText text-sm tracking-widest">非凡科技与艺术审美的完美结合</p>
+            </div>
+
+            <!-- 分类Tab -->
+            <div class="flex justify-center space-x-8 md:space-x-16 border-b border-gray-100 mb-12 overflow-x-auto whitespace-nowrap pb-4" data-aos="fade-up" data-aos-delay="100">
+                <button class="tab-btn active text-sm tracking-widest text-dark font-medium transition-colors hover-gold-line relative" onclick="switchTab('anti-aging', this)">
+                    光电抗衰
+                </button>
+                <button class="tab-btn text-sm tracking-widest text-grayText hover:text-dark transition-colors hover-gold-line relative" onclick="switchTab('injections', this)">
+                    微整塑形
+                </button>
+                <button class="tab-btn text-sm tracking-widest text-grayText hover:text-dark transition-colors hover-gold-line relative" onclick="switchTab('skin', this)">
+                    极光美肤
+                </button>
+            </div>
+
+            <!-- Tab内容区: 光电抗衰 -->
+            <div id="anti-aging" class="tab-content grid md:grid-cols-3 gap-8">
+                
+                <!-- 卡片 1 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="150">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <!-- 明亮的仪器/疗程示意图 -->
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80" alt="第五代热玛吉" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">紧致提升</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">第五代热玛吉 FLX</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            重塑真皮层胶原网络，一次治疗即刻收紧轮廓，抵御地心引力，再现紧致年轻态。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 2 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80" alt="欧洲之星 4D" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">全层抗衰</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">欧洲之星 Fotona 4D Pro</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            内外联合分层治疗，无痛感实现提拉、溶脂与焕白，全方位打造年轻立体轮廓。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 3 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="350">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1596755389378-c116be1498b2?auto=format&fit=crop&w=600&q=80" alt="超声炮" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">深层复位</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">半岛超声炮</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            大焦域超声波技术，精准作用于筋膜层，深层提拉下垂组织，抚平岁月痕迹。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab内容区: 微整塑形 (已完善内容，并添加了高级动画) -->
+            <div id="injections" class="tab-content hidden grid md:grid-cols-3 gap-8">
+                 <!-- 卡片 1: 玻尿酸 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="150">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf4726764?auto=format&fit=crop&w=600&q=80" alt="玻尿酸注射" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">立体塑形</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">乔雅登/瑞蓝玻尿酸系列</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            甄选全球顶级品牌，针对太阳穴、鼻部、下巴等部位进行精细化填充塑形，即刻拥有饱满立体的上镜轮廓。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 2: 肉毒素 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfbb8?auto=format&fit=crop&w=600&q=80" alt="除皱抗衰" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">抚平动态纹</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">保妥适/衡力肉毒素除皱</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            精准放松面部表情肌，有效改善鱼尾纹、抬头纹、川字纹等动态皱纹，表情自然不做作。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 3: 胶原再生 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="350">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1612816499467-01501a933824?auto=format&fit=crop&w=600&q=80" alt="胶原蛋白再生" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">自然年轻化</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">艾维岚/濡白天使童颜针</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            刺激自体胶原蛋白再生，从根源改善皮肤凹陷、松弛与肤质，效果持久自然，重现少女般紧致弹润。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab内容区: 极光美肤 (已添加 shimmer-hover 和 arrow-slide-hover) -->
+            <div id="skin" class="tab-content hidden grid md:grid-cols-3 gap-8">
+                 <!-- 卡片 1: 超皮秒 -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="150">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="超皮秒祛斑" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">净澈透白</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">美国赛诺秀超皮秒 PicoSure</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            利用极短脉冲光波震碎黑色素，有效淡化各类色斑、痘印，同时均匀肤色，恢复期短，肌肤净白无瑕。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 2: 水光补水 -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="250">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1556228578-f5106310002a?auto=format&fit=crop&w=600&q=80" alt="水光针" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">水润透亮</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">菲洛嘉/丝丽动能素水光</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            将复配营养成分直输真皮层，深层补水锁水，改善干燥暗沉、收缩毛孔，肌肤呈现水润透亮的健康光泽。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 卡片 3: 光子嫩肤 -->
+                <div class="group cursor-pointer bg-offWhite p-4 rounded-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full border border-transparent hover:border-gold/20 shimmer-hover arrow-slide-hover" data-aos="fade-up" data-aos-delay="350">
+                    <div class="relative w-full aspect-[4/3] overflow-hidden mb-6 rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1609175148429-c7796ce65c99?auto=format&fit=crop&w=600&q=80" alt="光子嫩肤" class="w-full h-full object-cover image-zoom-hover">
+                        <div class="absolute top-3 left-3 bg-white/90 backdrop-blur text-dark text-xs px-3 py-1 tracking-wider shadow-sm">综合改善</div>
+                    </div>
+                    <div class="px-2 flex-grow">
+                        <h3 class="text-xl font-serif text-dark mb-2 tracking-wide">M22王者之冠 AOPT 光子嫩肤</h3>
+                        <p class="text-sm text-grayText leading-relaxed mb-6">
+                            第八代强脉冲光技术，综合改善红血丝、敏感肌、肤色不均等多种问题，全面提升肌肤质地与细腻度。
+                        </p>
+                    </div>
+                    <div class="px-2 mt-auto">
+                        <button onclick="openModal()" class="text-gold text-sm tracking-widest flex items-center hover:text-dark transition-colors">
+                            了解详情 <i class="fas fa-angle-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-24 bg-beige">
+        <div class="max-w-[80rem] mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-3xl md:text-4xl text-dark font-medium mb-4 tracking-wider">权威专家团队</h2>
+                <div class="w-12 h-[2px] bg-gold mx-auto mb-6"></div>
+                <p class="text-grayText text-sm tracking-widest max-w-2xl mx-auto leading-relaxed">
+                    极苛甄选，匠心塑美。我们的医疗团队均拥有丰富的临床经验与高级美学素养。
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-10">
+                <!-- 专家卡片 1 -->
+                <div class="bg-white flex flex-col sm:flex-row group shadow-soft hover:shadow-gold-glow transition-all duration-300 border border-transparent hover:border-gold/20 rounded-sm overflow-hidden" data-aos="fade-right">
+                    <div class="w-full sm:w-2/5 relative">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="李院长" class="w-full h-full object-cover min-h-[250px] image-zoom-hover">
+                    </div>
+                    
+                    <div class="w-full sm:w-3/5 p-8 flex flex-col justify-center">
+                        <span class="text-gold border border-gold/40 px-2 py-1 text-xs tracking-widest w-fit mb-3">首席光电抗衰专家</span>
+                        <h3 class="text-2xl font-serif text-dark mb-1 tracking-wide">李心悦 <span class="text-sm text-grayText font-sans ml-1">医学博士 / 院长</span></h3>
+                        
+                        <div class="w-8 h-[1px] bg-gray-200 my-4"></div>
+                        
+                        <ul class="space-y-2 mb-6 text-sm text-grayText tracking-wider">
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 15年高阶抗衰临床经验</li>
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 官方特聘光电仪器培训导师</li>
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 擅长轮廓整体复位与肤质年轻化</li>
+                        </ul>
+                        
+                        <div class="mt-auto flex space-x-4">
+                            <button onclick="openModal()" class="bg-dark text-white px-5 py-2 text-xs tracking-widest hover:bg-gold transition-colors">
+                                预约面诊
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 专家卡片 2 -->
+                <div class="bg-white flex flex-col sm:flex-row group shadow-soft hover:shadow-gold-glow transition-all duration-300 border border-transparent hover:border-gold/20 rounded-sm overflow-hidden" data-aos="fade-left" data-aos-delay="100">
+                    <div class="w-full sm:w-2/5 relative">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="王院长" class="w-full h-full object-cover min-h-[250px] image-zoom-hover">
+                    </div>
+                    
+                    <div class="w-full sm:w-3/5 p-8 flex flex-col justify-center">
+                        <span class="text-gold border border-gold/40 px-2 py-1 text-xs tracking-widest w-fit mb-3">微整精雕注射院长</span>
+                        <h3 class="text-2xl font-serif text-dark mb-1 tracking-wide">王瑞恩 <span class="text-sm text-grayText font-sans ml-1">主任医师</span></h3>
+                        
+                        <div class="w-8 h-[1px] bg-gray-200 my-4"></div>
+                        
+                        <ul class="space-y-2 mb-6 text-sm text-grayText tracking-wider">
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 20余年面部解剖与微整临床经验</li>
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 秉承“千人千面，自然原生”审美</li>
+                            <li class="flex items-start"><i class="fas fa-check text-gold mt-1 mr-2 text-xs"></i> 国际知名玻尿酸品牌注射导师</li>
+                        </ul>
+                        
+                        <div class="mt-auto flex space-x-4">
+                            <button onclick="openModal()" class="bg-dark text-white px-5 py-2 text-xs tracking-widest hover:bg-gold transition-colors">
+                                预约面诊
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="safety" class="py-24 bg-white border-t border-gray-50">
+        <div class="max-w-[80rem] mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- 左侧：保障条款 -->
+                <div data-aos="fade-right">
+                    <h2 class="font-serif text-3xl md:text-4xl text-dark font-medium mb-4 tracking-wider">坚守医疗底线</h2>
+                    <div class="w-12 h-[2px] bg-gold mb-6"></div>
+                    <p class="text-grayText text-sm mb-10 leading-relaxed tracking-wider">
+                        我们将您的健康与安全置于首位。严格甄选全球合规医疗器械与材料，构筑透明、安全的塑美体验。
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div class="flex items-start" data-aos="fade-up" data-aos-delay="100">
+                            <div class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-gold shrink-0">
+                                <i class="fas fa-shield-check"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-dark font-serif font-medium mb-1 tracking-wide">100% 正品溯源</h4>
+                                <p class="text-xs text-grayText leading-relaxed">全系材料官方原厂直供，支持当面拆封并进行官方扫码验真。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start" data-aos="fade-up" data-aos-delay="200">
+                            <div class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-gold shrink-0">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-dark font-serif font-medium mb-1 tracking-wide">卫健委资质认证</h4>
+                                <p class="text-xs text-grayText leading-relaxed">全职医师均持国家卫健委有效资质及高阶考核证书。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start" data-aos="fade-up" data-aos-delay="300">
+                            <div class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-gold shrink-0">
+                                <i class="fas fa-hospital-alt"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-dark font-serif font-medium mb-1 tracking-wide">高标准净化室</h4>
+                                <p class="text-xs text-grayText leading-relaxed">采用国际标准无菌治疗环境，从源头杜绝感染风险。</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start" data-aos="fade-up" data-aos-delay="400">
+                            <div class="w-10 h-10 bg-beige rounded-full flex items-center justify-center text-gold shrink-0">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-dark font-serif font-medium mb-1 tracking-wide">透明价格契约</h4>
+                                <p class="text-xs text-grayText leading-relaxed">术前确认详尽费用清单，坚决杜绝一切隐形消费。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：扫码验真悬浮框 (明亮主题) -->
+                <div class="bg-beige p-10 rounded-sm shadow-soft relative overflow-hidden text-center border border-gray-100" data-aos="fade-left" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                        <i class="fas fa-qrcode text-2xl text-gold"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-dark mb-3 tracking-wide">正品设备扫码验真</h3>
+                    <p class="text-grayText text-sm mb-8 leading-relaxed tracking-wider">
+                        为保障您的权益，请在治疗前，使用微信扫描设备铭牌与药剂包装上的官方溯源码。
+                    </p>
+                    <button onclick="openModal()" class="w-full py-3 bg-white border border-gold text-gold font-medium tracking-widest text-sm hover:bg-gold hover:text-white transition-colors duration-300">
+                        查看验真指南
+                    </button>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+                        <p class="text-xs text-grayText tracking-widest mb-4">全球正品联盟伙伴</p>
+                        <div class="flex justify-center space-x-6 text-sm text-gray-400 font-sans tracking-wider">
+                            <span>Thermage</span>
+                            <span>Fotona</span>
+                            <span>Allergan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-beige border-t border-gray-100">
+        <div class="max-w-[70rem] mx-auto px-6 bg-white p-0 shadow-soft flex flex-col md:flex-row overflow-hidden rounded-sm" data-aos="fade-up">
+            <!-- 预订表单区 -->
+            <div class="w-full md:w-3/5 p-10 lg:p-16">
+                <h2 class="font-serif text-2xl md:text-3xl text-dark font-medium mb-2 tracking-wide">私享预约咨询</h2>
+                <p class="text-grayText text-xs tracking-wider mb-8">留下您的期许，专属美学顾问将于10分钟内与您联系。</p>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault(); openMessage('尊贵的客人，您的预约已受理。顾问将很快与您联系。');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="您的姓名" required class="input-minimal text-sm w-full tracking-wider">
+                        <input type="tel" placeholder="联系电话" required pattern="[0-9]{11}" class="input-minimal text-sm w-full tracking-widest">
+                    </div>
+                    
+                    <div class="relative">
+                        <select required class="input-minimal w-full text-sm text-dark tracking-wider appearance-none bg-transparent cursor-pointer">
+                            <option value="" disabled selected class="text-gray-400">敬请选择意向项目</option>
+                            <option>光电抗衰 (热玛吉/超声炮等)</option>
+                            <option>微整塑形 (玻尿酸/胶原蛋白等)</option>
+                            <option>极光美肤 (超皮秒/水光等)</option>
+                            <option>专家面诊 (需要医生综合评估设计)</option>
+                        </select>
+                        <i class="fas fa-chevron-down absolute right-2 top-3 text-gold text-xs pointer-events-none"></i>
+                    </div>
+                    
+                    <div class="flex items-start mt-4">
+                        <input type="checkbox" id="privacy2" class="mt-1 mr-2 cursor-pointer accent-gold" required>
+                        <label for="privacy2" class="text-xs text-grayText leading-relaxed tracking-wider">
+                            我已阅读并同意 <a href="#" class="text-gold hover:underline">隐私保护条款</a>，授权诊所为提供咨询服务与我联络。
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-dark text-white py-3 mt-4 hover:bg-gold transition-colors duration-300 tracking-widest text-sm font-medium">
+                        提交预约
+                    </button>
+                </form>
+            </div>
+            
+            <!-- 图片侧区 (明亮干净的环境图) -->
+            <div class="hidden md:block w-full md:w-2/5 relative">
+                <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee3c?auto=format&fit=crop&w=600&q=80" alt="Consultation" class="absolute inset-0 w-full h-full object-cover image-zoom-hover">
+                <div class="absolute inset-0 bg-white/20"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white text-dark pt-16 pb-8 font-sans border-t border-gray-100">
+        <div class="max-w-[80rem] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                
+                <!-- 品牌信息 -->
+                <div class="md:col-span-1" data-aos="fade-up">
+                    <h5 class="font-serif text-xl text-dark mb-4 tracking-widest font-medium">维多利亚医疗美容</h5>
+                    <p class="text-xs text-grayText leading-loose mb-6 tracking-wider">
+                        以尖端医疗科技与卓越艺术底蕴，为您雕琢不受时光侵蚀的自然之美。
+                    </p>
+                </div>
+
+                <!-- 联络方式 -->
+                <div class="md:col-span-1" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="text-dark font-medium text-sm tracking-widest mb-4">联系我们</h5>
+                    <ul class="space-y-3 text-xs text-grayText tracking-wider">
+                        <li><i class="fas fa-phone-alt text-gold w-4"></i> 400-888-9999</li>
+                        <li class="leading-relaxed"><i class="fas fa-map-marker-alt text-gold w-4"></i> 上海市静安区南京西路 1234 号<br>Victoria 旗舰院</li>
+                    </ul>
+                </div>
+                
+                <!-- 快捷链接 -->
+                <div class="md:col-span-1" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="text-dark font-medium text-sm tracking-widest mb-4">快速导航</h5>
+                    <ul class="space-y-3 text-xs text-grayText tracking-wider">
+                        <li><a href="#services" class="hover:text-gold transition-colors">核心项目</a></li>
+                        <li><a href="#doctors" class="hover:text-gold transition-colors">权威专家</a></li>
+                        <li><a href="#safety" class="hover:text-gold transition-colors">医疗保障</a></li>
+                    </ul>
+                </div>
+
+                <!-- 医疗免责 -->
+                <div class="md:col-span-1" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="text-dark font-medium text-sm tracking-widest mb-4">医疗提示</h5>
+                    <p class="text-xs text-grayText leading-loose tracking-wider mb-2">
+                        本网站内容仅作科普，不作为最终医疗诊断依据。医疗干预存在客观风险，请在专业医生面诊指导下选择。
+                    </p>
+                    <p class="text-[10px] text-gray-400">执业许可证：PDY123456789012345C1234</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-100 pt-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-wider text-gray-400">
+                <p>&copy; 2026 维多利亚医疗美容. All Rights Reserved.</p>
+                <div class="space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-dark transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-dark transition-colors">服务条款</a>
+                    <span>沪ICP备12345678号</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 flex flex-col space-y-3 z-40">
+        <!-- 电话呼叫 -->
+        <button class="w-12 h-12 rounded-full bg-white text-dark shadow-soft border border-gray-100 flex items-center justify-center hover:text-gold transition-colors group relative">
+            <i class="fas fa-phone-alt"></i>
+            <div class="absolute right-full mr-3 hidden group-hover:flex items-center bg-white shadow-soft text-dark text-xs tracking-widest px-4 py-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-gray-50">致电 400-888-9999</div>
+        </button>
+        <!-- 快捷预约 -->
+        <button onclick="openModal()" class="w-12 h-12 rounded-full bg-dark text-gold shadow-soft flex items-center justify-center hover:bg-gold hover:text-white transition-colors group relative">
+            <i class="fas fa-calendar-plus"></i>
+            <div class="absolute right-full mr-3 hidden group-hover:flex items-center bg-dark text-white text-xs tracking-widest px-4 py-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-gray-800">在线预约</div>
+        </button>
+    </div>
+
+    <div id="bookingModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4">
+        <!-- 背景遮罩 (明亮轻薄) -->
+        <div class="absolute inset-0 bg-dark/20 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        
+        <!-- 弹窗内容 -->
+        <div class="bg-white relative w-full max-w-md rounded-sm transform transition-all z-10 shadow-2xl opacity-0 translate-y-8 scale-95" id="modalContent">
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-dark transition-colors z-20">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+
+            <div class="p-10">
+                <h3 class="font-serif text-2xl text-dark text-center font-medium mb-2 tracking-wide">私享预约通道</h3>
+                <p class="text-grayText text-xs text-center tracking-wider mb-8">专属顾问为您提供一对一解答</p>
+
+                <form onsubmit="event.preventDefault(); submitBooking();" class="space-y-6">
+                    <input type="text" placeholder="您的姓名" required class="input-minimal text-sm w-full tracking-wider">
+                    <input type="tel" placeholder="联系电话" required pattern="[0-9]{11}" class="input-minimal text-sm w-full tracking-widest">
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="date" required class="input-minimal text-sm w-full text-grayText cursor-pointer">
+                        <div class="relative">
+                            <select required class="input-minimal text-sm w-full text-dark appearance-none cursor-pointer">
+                                <option value="" disabled selected>选择门店</option>
+                                <option>上海旗舰院</option>
+                                <option>北京国贸院</option>
+                            </select>
+                            <i class="fas fa-chevron-down absolute right-0 top-3 text-gold text-xs pointer-events-none"></i>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-dark text-white py-3 mt-6 hover:bg-gold transition-colors duration-300 tracking-widest text-sm font-medium">
+                        确认提交预约
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="messageBox" class="fixed top-24 left-1/2 -translate-x-1/2 bg-white border border-gray-100 text-dark px-8 py-4 shadow-soft z-[150] transition-all duration-300 transform -translate-y-10 opacity-0 flex items-center text-sm rounded-sm">
+        <i class="fas fa-check-circle text-gold mr-3 text-lg"></i>
+        <span id="messageText" class="tracking-wider">提示信息</span>
+    </div>
+
+    <!-- 引入 AOS 动画库脚本 -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        // 初始化 AOS 动画库
+        AOS.init({
+            duration: 800, // 动画持续时间
+            easing: 'ease-out-cubic', // 动画曲线
+            once: true, // 动画只执行一次
+            offset: 100, // 触发动画的偏移量
+        });
+
+        // 导航栏滚动交互：增加轻微阴影
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('shadow-sm');
+                nav.classList.replace('py-4', 'py-0'); // 滚动时稍微变窄
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.classList.replace('py-0', 'py-4');
+            }
+        });
+
+        // 移动端菜单切换
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if(menu.classList.contains('hidden')){
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+            }
+        }
+
+        // Tab 切换逻辑
+        function switchTab(tabId, btnElement) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('active', 'text-dark', 'font-medium');
+                btn.classList.add('text-grayText');
+            });
+            
+            const targetContent = document.getElementById(tabId);
+            targetContent.classList.remove('hidden');
+            
+            // 重新触发 AOS 动画，确保切换 Tab 时内容能正常显示
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+            
+            btnElement.classList.add('active', 'text-dark', 'font-medium');
+            btnElement.classList.remove('text-grayText');
+        }
+
+        // 预约弹窗逻辑
+        const modal = document.getElementById('bookingModal');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('opacity-0', 'translate-y-8', 'scale-95');
+                modalContent.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('opacity-100', 'translate-y-0', 'scale-100');
+            modalContent.classList.add('opacity-0', 'translate-y-8', 'scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 全局提示框 (Toast)
+        function openMessage(msg) {
+            const msgBox = document.getElementById('messageBox');
+            document.getElementById('messageText').innerText = msg;
+            
+            msgBox.classList.remove('-translate-y-10', 'opacity-0');
+            msgBox.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                msgBox.classList.add('-translate-y-10', 'opacity-0');
+                msgBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        // 模拟提交预约
+        function submitBooking() {
+            closeModal();
+            setTimeout(() => {
+                openMessage("尊贵的客人，您的预约已确认。专属美学顾问将很快致电您。");
+            }, 300);
+        }
+    </script>
+</body>
+</html>

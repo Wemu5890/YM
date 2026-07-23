@@ -1,0 +1,8 @@
+/* Removed default vite styles, all layout handled in index.css and component css */
+.app-container {
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}

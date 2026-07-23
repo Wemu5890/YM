@@ -1,0 +1,81 @@
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-bg-white);
+  transition: all var(--transition-normal);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sticky-nav.scrolled {
+  box-shadow: var(--shadow-md);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+}
+
+.brand-logo h1 {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.brand-logo span {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--color-accent);
+  display: block;
+  text-align: center;
+}
+
+.main-menu {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.main-menu a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-dark);
+  position: relative;
+}
+
+.main-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width var(--transition-normal);
+}
+
+.main-menu a:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.search-btn {
+  color: var(--color-text-dark);
+}
+
+.search-btn:hover {
+  color: var(--color-accent);
+}
+
+.appointment-btn {
+  font-size: 0.9rem;
+}

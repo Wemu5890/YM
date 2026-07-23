@@ -1,0 +1,75 @@
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+}
+
+.pillar-card {
+  background: var(--color-bg-white);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+  border-top: 3px solid transparent;
+}
+
+.pillar-card:hover {
+  transform: translateY(-5px);
+  border-top-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.pillar-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-text-dark);
+}
+
+.pillar-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.verify-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(15, 23, 42, 0.05) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.verify-content h3 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.verify-content p {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.verify-btn {
+  font-size: 1.1rem;
+  padding: 1rem 2rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .verify-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+}
